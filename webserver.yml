@@ -1,0 +1,15 @@
+---
+- hosts: localhost 
+  connection: local 
+  become: yes         
+  tasks:
+    - name: 1. Instalar el servidor web Apache (httpd)
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: 2. Iniciar y habilitar el servicio httpd
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
